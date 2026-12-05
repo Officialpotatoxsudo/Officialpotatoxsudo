@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Kriman Alpine Winter",
+  "version": "1.7.0",
+  "description": "Alpine aurora Liquid Glass UI, glacier calendar accents, profile tabs & repo coverage, progressive blur, and snow physics toolbar popup.",
+  "permissions": ["storage"],
+  "action": {
+    "default_icon": "assets/crest.png",
+    "default_title": "Kriman Alpine Winter",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "128": "assets/crest.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/crest.png", "assets/winter-bg.jpg"],
+      "matches": ["https://github.com/*", "http://127.0.0.1:8765/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*",
+        "http://127.0.0.1:8765/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

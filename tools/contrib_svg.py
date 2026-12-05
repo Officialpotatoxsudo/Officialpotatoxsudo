@@ -103,7 +103,33 @@ def parse(html: str) -> tuple[list[dict], int, int]:
     return cells, total, active
 
 
-def build(cells: list[dict], total: int, active: int, out_path: str) -> tuple[int, int]:
+XMAS_2 = ("#00B84D", "#00B84D", "#00B84D", "#E6243C", "#00B84D", "#E09A00", "#0094D4")
+XMAS_3 = ("#00E65B", "#F51D36", "#FFB703", "#00B4FF", "#FF2A85")
+XMAS_4 = ("#FFD000", "#FF1E38", "#00FF6A", "#00D4FF", "#FFFFFF")
+
+# Every XMAS color maps uniquely back to its level 0..4 for lossless mono revert
+XMAS_TO_LEVEL = {
+    "#0A100D": 0,
+    "#0B6E31": 1,
+    **{c: 2 for c in XMAS_2},
+    **{c: 3 for c in XMAS_3},
+    **{c: 4 for c in XMAS_4},
+}
+
+
+def xmas_bead(level: int, row: int, col: int) -> str:
+    if level == 0:
+        return "#0A100D"
+    if level == 1:
+        return "#0B6E31"
+    if level == 2:
+        return XMAS_2[(row * 5 + col * 3) % len(XMAS_2)]
+    if level == 3:
+        return XMAS_3[(row * 7 + col * 3) % len(XMAS_3)]
+    return XMAS_4[(row * 5 + col * 3) % len(XMAS_4)]
+
+
+def build(cells: list[dict], total: int, active: int, out_path: str, snow: bool = False, xmas: bool = False) -> tuple[int, int]:
     cols = max(c["col"] for c in cells) + 1
     if cols > COLS_MAX:
         raise SystemExit(f"calendar has {cols} columns, widen the plate")
@@ -156,11 +182,15 @@ def build(cells: list[dict], total: int, active: int, out_path: str) -> tuple[in
         'text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,'
         'Consolas,"Liberation Mono",monospace}'
     )
+    lbl_col = "#1ED968" if xmas else "#767676"
+    tot_col = "#FFD000" if xmas else "#FFFFFF"
+    lbl_wt = ";font-weight:700" if xmas else ""
+    tot_wt = 700 if xmas else 500
     out.append(
-        f".lbl{{font-size:{LABEL_FS}px;fill:#767676;letter-spacing:.14em}}"
+        f".lbl{{font-size:{LABEL_FS}px;fill:{lbl_col};letter-spacing:.14em{lbl_wt}}}"
     )
     out.append(
-        f".tot{{font-size:{TOTAL_FS}px;font-weight:500;fill:#FFFFFF;"
+        f".tot{{font-size:{TOTAL_FS}px;font-weight:{tot_wt};fill:{tot_col};"
         "letter-spacing:.02em;text-anchor:end}"
     )
     out.append("</style>")
@@ -179,14 +209,15 @@ def build(cells: list[dict], total: int, active: int, out_path: str) -> tuple[in
     )
 
     # bloom on the brightest days
-    out.append('<g filter="url(#bloom)" opacity=".18">')
+    out.append(f'<g filter="url(#bloom)" opacity="{".42" if xmas else ".18"}">')
     for c in cells:
         if c["level"] < 3:
             continue
         x = x0 + c["col"] * PITCH
         y = Y0 + c["row"] * PITCH
+        bloom_col = xmas_bead(c["level"], c["row"], c["col"]) if xmas else "#FFFFFF"
         out.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="3" fill="#FFFFFF"/>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{CELL}" height="{CELL}" rx="3" fill="{bloom_col}"/>'
         )
     out.append("</g>")
 
@@ -211,9 +242,10 @@ def build(cells: list[dict], total: int, active: int, out_path: str) -> tuple[in
             phase = (col * 0.13 + row * 0.19) % BREATH
             phase_s = "0" if abs(phase) < 0.0005 else f"-{phase:.3f}"
             out.append(f'<g transform="translate({cx:.1f} {cy:.1f})">')
+            bead_col = xmas_bead(c["level"], row, col) if xmas else LEVEL[c["level"]]
             out.append(
                 f'<rect x="{-CELL / 2:.1f}" y="{-CELL / 2:.1f}" width="{CELL}" height="{CELL}" '
-                f'rx="3" fill="{LEVEL[c["level"]]}" opacity="1">'
+                f'rx="3" fill="{bead_col}" opacity="1">'
             )
             out.append(
                 f'<animateTransform attributeName="transform" type="scale" '
@@ -249,6 +281,14 @@ def build(cells: list[dict], total: int, active: int, out_path: str) -> tuple[in
     out.append("</svg>")
 
     svg = "\n".join(out) + "\n"
+    if xmas:
+        from xmas_svg import with_christmas
+        svg = with_christmas(svg, W, H, count=36, seed=29, alpha=0.78, swags=5, y=0.5, droop=2.6, shelves=((21, 760, 52, 0.25),))
+    elif snow:
+        from xmas_svg import with_snow
+        svg = with_snow(svg, W, H, count=36, seed=29, alpha=0.72)
+    from xmas_svg import card_frame
+    svg = card_frame(svg, W, H)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     return W, H
@@ -261,11 +301,15 @@ def main(argv):
     p.add_argument("--out", default="contrib.svg")
     p.add_argument("--user", default=USER)
     p.add_argument("--html", help="read a saved contributions page instead of fetching")
+    p.add_argument("--snow", action="store_true")
+    p.add_argument("--xmas", action="store_true")
+    p.add_argument("--auto", action="store_true", help="enable --xmas automatically in December")
     a = p.parse_args(argv)
 
+    xmas = a.xmas or (a.auto and __import__("datetime").date.today().month == 12)
     html = open(a.html, encoding="utf-8").read() if a.html else fetch(a.user)
     cells, total, active = parse(html)
-    w, h = build(cells, total, active, a.out)
+    w, h = build(cells, total, active, a.out, snow=a.snow, xmas=xmas)
     print(
         f"{a.out}: {w}x{h}px · {os.path.getsize(a.out) / 1024:.1f} KB · "
         f"{total:,} contributions · {active} active days · "

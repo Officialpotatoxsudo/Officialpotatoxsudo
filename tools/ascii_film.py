@@ -101,7 +101,7 @@ def frame_group(rows, cls, vis, animate, fps, total, gw, gh, indent="    "):
     return "\n".join(out)
 
 
-def build(frames_rows, cols, rows, fps, out_path):
+def build(frames_rows, cols, rows, fps, out_path, snow: bool = False, xmas: bool = False):
     n = len(frames_rows)
     total = n / fps
     gw, gh = cols * ADV, rows * LH
@@ -123,7 +123,7 @@ def build(frames_rows, cols, rows, fps, out_path):
 <title>Bad Apple!! in ASCII</title>
 <rect width="100%" height="100%" fill="{BG}"/>
 <style>
-text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:{FS:.0f}px;fill:{INK}}}
+text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:{FS:.0f}px;fill:{"url(#xmas-ascii)" if xmas else INK}}}
 .still{{display:none}}
 @media (prefers-reduced-motion:reduce){{.film{{display:none}}.still{{display:block}}}}
 </style>
@@ -135,6 +135,14 @@ text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberati
 </g>
 </svg>
 """
+    if xmas:
+        from xmas_svg import with_christmas
+        svg = with_christmas(svg, int(round(cw)), int(round(ch)), count=48, seed=41, alpha=0.80, swags=5, y=1.0, droop=3.6)
+    elif snow:
+        from xmas_svg import with_snow
+        svg = with_snow(svg, int(round(cw)), int(round(ch)), count=48, seed=41, alpha=0.72)
+    from xmas_svg import card_frame
+    svg = card_frame(svg, int(round(cw)), int(round(ch)))
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     return cw, ch, n, total
@@ -151,11 +159,13 @@ def main(argv):
     p.add_argument("--rows", type=int, default=26)
     p.add_argument("--crop-y", type=float, default=0.5, help="0=top 1=bottom")
     p.add_argument("--out", default="badapple.svg")
+    p.add_argument("--snow", action="store_true")
+    p.add_argument("--xmas", action="store_true")
     a = p.parse_args(argv)
 
     all_rows = [rows_of(b, a.cols, a.rows) for b in
                 frames(a.src, a.start, a.dur, a.fps, a.cols, a.rows, a.crop_y)]
-    cw, ch, n, total = build(all_rows, a.cols, a.rows, a.fps, a.out)
+    cw, ch, n, total = build(all_rows, a.cols, a.rows, a.fps, a.out, snow=a.snow, xmas=a.xmas)
     glyphs = sum(len(r) for fr in all_rows for r in fr[TRIM_TOP:])
     print(f"{a.out}: {n} frames · {total:.1f}s @ {a.fps:g}fps · "
           f"{cw:.0f}x{ch:.0f}px · {glyphs:,} glyphs · "

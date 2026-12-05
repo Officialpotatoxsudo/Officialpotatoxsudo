@@ -129,7 +129,7 @@ def load_band(path: str, rows: tuple[int, int]):
 
 
 def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
-          rows: tuple[int, int] = WIN_ROWS) -> tuple[int, int]:
+          rows: tuple[int, int] = WIN_ROWS, snow: bool = False, xmas: bool = False) -> tuple[int, int]:
     cap = FS * CAP
     baseline = H / 2 + cap / 2
     x = W / 2
@@ -155,16 +155,18 @@ def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
         # Inside the window the rim is the only thing holding the letter
         # shapes, so it goes flat white: the glass edge gradient fades to
         # transparent and then to black, which erases the right half.
-        rim_css = (f".rim{{fill:none;stroke:#FFFFFF;stroke-width:{RIM_W:.1f};"
-                   f"stroke-opacity:{RIM_OPACITY:.2f}}}")
+        win_ink = "url(#xmas-ascii)" if xmas else INK
+        rim_stroke = "url(#xmas-rim)" if xmas else "#FFFFFF"
+        rim_css = (f".rim{{fill:none;stroke:{rim_stroke};stroke-width:{1.3 if xmas else RIM_W:.1f};"
+                   f"stroke-opacity:{0.90 if xmas else RIM_OPACITY:.2f}}}")
         window_markup = f"""
   <g opacity="1">
     <animate attributeName="opacity" values="0;0;1" keyTimes="0;.78;1" dur="{REVEAL:.3f}s" fill="freeze"/>
     <g clip-path="url(#wordClip)">
-      <g class="win-film" transform="translate({WIN_X:.1f},{strip_y:.2f})" fill="{INK}">
+      <g class="win-film" transform="translate({WIN_X:.1f},{strip_y:.2f})" fill="{win_ink}">
 {strip}
       </g>
-      <g class="win-still" transform="translate({WIN_X:.1f},{strip_y:.2f})" fill="{INK}">
+      <g class="win-still" transform="translate({WIN_X:.1f},{strip_y:.2f})" fill="{win_ink}">
 {still}
       </g>
     </g>
@@ -180,6 +182,37 @@ def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
         glass_tail, after_glass = rim_text, ""
     else:
         glass_tail, after_glass = "", window_markup
+
+    snow_markup = ""
+    snow_css = ""
+    if snow and not xmas:
+        from xmas_svg import snow_layer
+        snow_markup = "\n" + snow_layer(W, H, count=42, seed=25, alpha=0.82)
+        snow_css = "\n@media (prefers-reduced-motion:reduce){.snow{display:none}}"
+
+    frost_top = "#FFFFFF"
+    frost_mid = "#F4F8FF" if xmas else "#FCFCFC"
+    frost_bot = "#DCEBFF" if xmas else "#EAEAEA"
+    spec_col = "#FFE699" if xmas else "#FFFFFF"
+    bloom_col = "#E6F0FF" if xmas else INK
+    bloom_op = ".14" if xmas else ".12"
+    xmas_rim_def = (
+        '\n<linearGradient id="xmas-rim" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0" stop-color="#FFFFFF"/>'
+        '<stop offset=".45" stop-color="#E6EFF8"/>'
+        '<stop offset=".80" stop-color="#E8D08A"/>'
+        '<stop offset="1" stop-color="#C0D4EA"/>'
+        '</linearGradient>'
+        f'\n<mask id="snow-cap-mask"><rect width="{W}" height="{H}" fill="#000"/>'
+        f'<text class="word" x="{x:.1f}" y="{baseline - 2.6:.2f}" fill="#FFF">{NAME}</text>'
+        f'<text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="#000">{NAME}</text></mask>'
+        if xmas else ""
+    )
+    snow_cap_markup = (
+        f'\n<rect class="snow-settle" width="{W}" height="{H}" fill="#F2F8FF" mask="url(#snow-cap-mask)" opacity="0">'
+        f'<animate attributeName="opacity" values="0;0;0.90;0.90;0" keyTimes="0;0.08;0.55;0.88;1" dur="26.0s" repeatCount="indefinite"/></rect>'
+        if xmas else ""
+    )
 
     # Twelve points around an ellipse: the refraction field drifts in a slow
     # loop instead of bouncing back and forth.
@@ -197,10 +230,10 @@ def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
 <title>Kriman</title>
 <defs>
 <linearGradient id="frost" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#FFFFFF"/>
-  <stop offset=".07" stop-color="#FFFFFF"/>
-  <stop offset=".34" stop-color="#FCFCFC"/>
-  <stop offset="1" stop-color="#EAEAEA"/>
+  <stop offset="0" stop-color="{frost_top}"/>
+  <stop offset=".07" stop-color="{frost_top}"/>
+  <stop offset=".34" stop-color="{frost_mid}"/>
+  <stop offset="1" stop-color="{frost_bot}"/>
 </linearGradient>
 <linearGradient id="edge" x1="0" y1="0" x2=".55" y2="1">
   <stop offset="0" stop-color="#FFFFFF" stop-opacity=".32"/>
@@ -223,14 +256,14 @@ def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
   <animateTransform attributeName="gradientTransform" type="translate" values="0 0;{GLINT_TILE:.0f} {GLINT_TILE * .2:.0f}" dur="{GLINT_PERIOD:.3f}s" repeatCount="indefinite"/>
 </linearGradient>
 <linearGradient id="spec" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{SPEC_TILE:.0f}" y2="{SPEC_TILE * .2:.0f}" spreadMethod="repeat">
-  <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
-  <stop offset=".492" stop-color="#FFFFFF" stop-opacity="0"/>
-  <stop offset=".497" stop-color="#FFFFFF" stop-opacity="{SPEC_WHITE:.3f}"/>
-  <stop offset=".503" stop-color="#FFFFFF" stop-opacity="{SPEC_WHITE:.3f}"/>
-  <stop offset=".508" stop-color="#FFFFFF" stop-opacity="0"/>
-  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+  <stop offset="0" stop-color="{spec_col}" stop-opacity="0"/>
+  <stop offset=".492" stop-color="{spec_col}" stop-opacity="0"/>
+  <stop offset=".497" stop-color="{spec_col}" stop-opacity="{SPEC_WHITE:.3f}"/>
+  <stop offset=".503" stop-color="{spec_col}" stop-opacity="{SPEC_WHITE:.3f}"/>
+  <stop offset=".508" stop-color="{spec_col}" stop-opacity="0"/>
+  <stop offset="1" stop-color="{spec_col}" stop-opacity="0"/>
   <animateTransform attributeName="gradientTransform" type="translate" values="{SPEC_TILE:.0f} {SPEC_TILE * .2:.0f};0 0" dur="{SPEC_PERIOD:.3f}s" repeatCount="indefinite"/>
-</linearGradient>
+</linearGradient>{xmas_rim_def}
 <filter id="bloom" filterUnits="userSpaceOnUse" x="-160" y="-140" width="{W + 320}" height="{H + 280}">
   <feGaussianBlur stdDeviation="9"/>
 </filter>
@@ -251,19 +284,24 @@ def build(out_path: str, window: str = "none", film_path: str = "badapple.svg",
 <rect width="{W}" height="{H}" fill="{BG}"/>
 <style>
 .word{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:{FS:.1f}px;font-weight:{WEIGHT};letter-spacing:{TRACK:.3f}em;text-anchor:middle}}
-{rim_css}{window_css}
-</style>
+{rim_css}{window_css}{snow_css}
+</style>{snow_markup}
 <g opacity="1">
   <animate attributeName="opacity" values="0;1" dur="3.4s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1"/>
-  <text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="{INK}" opacity="0" filter="url(#bloom)">{NAME}<animate attributeName="opacity" values="0;0;.12" keyTimes="0;.55;1" dur="{REVEAL:.3f}s" fill="freeze"/></text>
+  <text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="{bloom_col}" opacity="0" filter="url(#bloom)">{NAME}<animate attributeName="opacity" values="0;0;{bloom_op}" keyTimes="0;.55;1" dur="{REVEAL:.3f}s" fill="freeze"/></text>
   <g filter="url(#glass)">
     <text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="url(#frost)">{NAME}</text>
     <text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="url(#glint)">{NAME}</text>
     <text class="word" x="{x:.1f}" y="{baseline:.2f}" fill="url(#spec)">{NAME}</text>{glass_tail}
-  </g>{after_glass}
+  </g>{after_glass}{snow_cap_markup}
 </g>
 </svg>
 """
+    if xmas:
+        from xmas_svg import with_christmas
+        svg = with_christmas(svg, W, H, count=44, seed=25, alpha=0.84, swags=5, y=1.0, droop=4.0)
+    from xmas_svg import card_frame
+    svg = card_frame(svg, W, H)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg)
     return W, H
@@ -279,12 +317,20 @@ def main(argv):
                    help="baked film to slice the window from")
     p.add_argument("--rows", default="8:16",
                    help="row band of the 26-row film, start:end")
+    p.add_argument("--snow", action="store_true",
+                   help="overlay falling pixel snow behind the word")
+    p.add_argument("--xmas", action="store_true",
+                   help="apply festive Christmas frost, garland lights, and snow")
     a = p.parse_args(argv)
     rows = tuple(int(n) for n in a.rows.split(":"))
     if len(rows) != 2 or not 0 <= rows[0] < rows[1] <= 26:
         p.error("--rows must be a start:end inside 0..26")
-    w, h = build(a.out, window=a.window, film_path=a.film, rows=rows)
+    w, h = build(a.out, window=a.window, film_path=a.film, rows=rows, snow=a.snow, xmas=a.xmas)
     note = "" if a.window == "none" else f" · window {a.window} {rows[0]}:{rows[1]}"
+    if a.xmas:
+        note += " · xmas"
+    elif a.snow:
+        note += " · snow"
     print(f"{a.out}: {w}x{h}px · {os.path.getsize(a.out) / 1024:.1f} KB{note}")
     return 0
 
