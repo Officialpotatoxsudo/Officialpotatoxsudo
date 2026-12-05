@@ -144,11 +144,10 @@ text{{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberati
 """
     if xmas:
         from xmas_svg import with_christmas
-        shelves = tuple((RAIL_X, W - RAIL_X, TOP + (i + 1) * ROWH - 1, 0.34) for i in range(len(ROWS)))
-        svg = with_christmas(svg, W, h, count=36, seed=31, alpha=0.78, swags=5, y=0.5, droop=2.6, shelves=shelves)
+        svg = with_christmas(svg, W, h, count=14, seed=31, alpha=0.55, swags=5, y=0.5, droop=2.6, shelves=(), border=False)
     elif snow:
         from xmas_svg import with_snow
-        svg = with_snow(svg, W, h, count=36, seed=31, alpha=0.72)
+        svg = with_snow(svg, W, h, count=14, seed=31, alpha=0.52, border=False)
     from xmas_svg import card_frame
     svg = card_frame(svg, W, h)
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:

@@ -274,22 +274,24 @@ def border_snow(
     shelves: tuple[tuple[int, int, float, float], ...] = (),
     cycle: float = CYCLE,
     seed: int = 71,
+    border: bool = True,
 ) -> str:
     """Progressive pixel snow settling on plate bottom border and element shelves."""
     rng = random.Random(seed)
     waves: dict[int, dict[tuple[int, int], str]] = {}
     cols = w // PX
     # Bottom plate border drift (columns 1..cols-2)
-    for c in range(1, cols - 1):
-        edge = min(c, cols - 1 - c)
-        drift_bias = 1.8 if edge < 18 else (0.5 + 0.5 * math.sin(c * 0.11 + seed))
-        if rng.random() > 0.72 and edge > 18:
-            continue
-        height = 2 if (drift_bias > 1.05 and rng.random() < 0.65) else 1
-        for dh in range(height):
-            w_idx = min(7, dh * 3 + rng.randint(0, 5))
-            col = "#FFFFFF" if dh == height - 1 else "#CBE4FF"
-            waves.setdefault(w_idx, {})[(c, h - (dh + 1) * PX)] = col
+    if border:
+        for c in range(1, cols - 1):
+            edge = min(c, cols - 1 - c)
+            drift_bias = 1.8 if edge < 18 else (0.5 + 0.5 * math.sin(c * 0.11 + seed))
+            if rng.random() > 0.72 and edge > 18:
+                continue
+            height = 2 if (drift_bias > 1.05 and rng.random() < 0.65) else 1
+            for dh in range(height):
+                w_idx = min(7, dh * 3 + rng.randint(0, 5))
+                col = "#FFFFFF" if dh == height - 1 else "#CBE4FF"
+                waves.setdefault(w_idx, {})[(c, h - (dh + 1) * PX)] = col
 
     # Element shelf ledges (x0_px, x1_px, y_px, density)
     shelf_rects: dict[int, list[str]] = {}
@@ -332,6 +334,7 @@ def with_snow(
     seed: int = 25,
     alpha: float = 0.78,
     shelves: tuple[tuple[int, int, float, float], ...] = (),
+    border: bool = True,
 ) -> str:
     """Idempotently inject falling + border/shelf-settling pixel snow into any SVG plate."""
     svg = re.sub(r"\n?<!-- snow -->.*?<!-- /snow -->\n?", "\n", svg, flags=re.S)
@@ -341,7 +344,7 @@ def with_snow(
         svg = svg.replace("</style>", f"{rule}\n</style>", 1)
     else:
         svg = svg.replace("</defs>", f"</defs>\n<style>\n{rule}\n</style>", 1)
-    settle = border_snow(w, h, shelves=shelves, seed=seed + 46)
+    settle = border_snow(w, h, shelves=shelves, seed=seed + 46, border=border)
     layer = snow_layer(w, h, count=count, seed=seed, fall_to=h - 2, alpha=alpha, land_fx=True)
     return svg.replace("</svg>", f"<!-- snow -->\n{settle}\n{layer}\n<!-- /snow -->\n</svg>", 1)
 
@@ -357,6 +360,7 @@ def with_christmas(
     y: float = 1.0,
     droop: float = 3.8,
     shelves: tuple[tuple[int, int, float, float], ...] = (),
+    border: bool = True,
 ) -> str:
     """Idempotently inject vivid Christmas defs + top garland lights + snow."""
     svg = re.sub(r"\n?<!-- xmas-defs -->.*?<!-- /xmas-defs -->\n?", "\n", svg, flags=re.S)
@@ -368,7 +372,7 @@ def with_christmas(
         svg = re.sub(r"(<svg\b[^>]*>\s*)", rf"\1<defs>\n{defs_block}\n</defs>\n", svg, count=1)
     garland = lights_garland(w, swags=swags, y=y, droop=droop)
     svg = svg.replace("</svg>", f"<!-- xmas -->\n{garland}\n<!-- /xmas -->\n</svg>", 1)
-    return with_snow(svg, w, h, count=count, seed=seed, alpha=alpha, shelves=shelves)
+    return with_snow(svg, w, h, count=count, seed=seed, alpha=alpha, shelves=shelves, border=border)
 
 
 def card_frame(svg: str, w: int, h: int, rx: int = 6) -> str:

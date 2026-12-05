@@ -3,7 +3,7 @@
   window.__krimanXmasLoaded = true;
 
   const PREFS_KEY = "kriman-xmas-prefs";
-  const DEFAULT_PREFS = { enabled: true, density: 190, blur: 20, physics: true };
+  const DEFAULT_PREFS = { enabled: true, density: 190, blur: 20, physics: true, threeD: true };
   const readLegacyPrefs = () => {
     try {
       const raw = localStorage.getItem(PREFS_KEY);
@@ -62,14 +62,17 @@
       height: 100vh;
       object-fit: cover;
       pointer-events: none;
+      transform-origin: center center;
+      will-change: transform;
       z-index: -2;
     }
     .kriman-pblur {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: -48px;
+      width: calc(100vw + 96px);
+      height: calc(100vh + 96px);
       pointer-events: none;
+      will-change: transform;
       z-index: -1;
     }
     #kriman-xmas-pblur-soft {
@@ -147,7 +150,7 @@
       margin: 0 !important;
     }
 
-    /* Shared Liquid Glass card surface */
+    /* Shared Liquid Glass card surface + dynamic 3D specular glare */
     html.kriman-xmas .page-profile .h-card,
     html.kriman-xmas .profile-readme,
     html.kriman-xmas .page-profile .Box:has(article.markdown-body),
@@ -160,7 +163,10 @@
     html.kriman-xmas #repo-content-pjax-container .Box:has(article.markdown-body),
     html.kriman-xmas #repo-content-pjax-container div:has(> table[aria-labelledby="folders-and-files"]),
     html.kriman-xmas.kriman-local body .markdown-body {
-      background: linear-gradient(155deg, rgba(24, 38, 60, 0.42) 0%, rgba(10, 15, 25, 0.56) 52%, rgba(6, 10, 18, 0.62) 100%) !important;
+      background-color: transparent !important;
+      background-image:
+        radial-gradient(460px circle at var(--k-gx, 50%) var(--k-gy, 10%), rgba(255, 255, 255, 0.13), transparent 62%),
+        linear-gradient(155deg, rgba(24, 38, 60, 0.44) 0%, rgba(10, 15, 25, 0.58) 52%, rgba(6, 10, 18, 0.64) 100%) !important;
       -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06) contrast(1.04) !important;
       backdrop-filter: blur(28px) saturate(190%) brightness(1.06) contrast(1.04) !important;
       border: 1px solid rgba(255, 255, 255, 0.18) !important;
@@ -169,6 +175,32 @@
       border-radius: 30px !important;
       overflow: hidden !important;
       box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.28), inset 0 -1px 1px rgba(255, 255, 255, 0.06), 0 24px 56px rgba(0, 0, 0, 0.52) !important;
+    }
+
+    /* 3D Spatial Scroll + Interactive Tilt Surfaces */
+    html.kriman-xmas.kriman-3d .page-profile .UnderlineNav:not(.user-profile-nav),
+    html.kriman-xmas.kriman-3d .page-profile .h-card,
+    html.kriman-xmas.kriman-3d .profile-readme,
+    html.kriman-xmas.kriman-3d .page-profile .Box:has(article.markdown-body),
+    html.kriman-xmas.kriman-3d .page-profile .border:has(article.markdown-body):not(:has(.Box)),
+    html.kriman-xmas.kriman-3d .page-profile .markdown-body > p,
+    html.kriman-xmas.kriman-3d.kriman-local body .markdown-body > p,
+    html.kriman-xmas.kriman-3d .pinned-item-list-item,
+    html.kriman-xmas.kriman-3d #user-repositories-list li,
+    html.kriman-xmas.kriman-3d #user-starred-repos .col-12.width-full.border-bottom,
+    html.kriman-xmas.kriman-3d .js-yearly-contributions .border,
+    html.kriman-xmas.kriman-3d .BorderGrid-cell,
+    html.kriman-xmas.kriman-3d #repo-content-pjax-container .Box:has(article.markdown-body),
+    html.kriman-xmas.kriman-3d #repo-content-pjax-container div:has(> table[aria-labelledby="folders-and-files"]),
+    html.kriman-xmas.kriman-local.kriman-3d body .markdown-body {
+      transform: perspective(760px) translate3d(0, var(--k-y, 0px), var(--k-z, 0px)) rotateX(var(--k-rx, 0deg)) rotateY(var(--k-ry, 0deg)) scale(var(--k-s, 1)) !important;
+      transform-origin: center center !important;
+      will-change: transform;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    html.kriman-xmas.kriman-3d .page-profile .h-card .clearfix:has(.vcard-names) .avatar-user {
+      transform: translate3d(var(--k-ax, 0px), var(--k-ay, 0px), 0) !important;
+      will-change: transform;
     }
 
     /* Compact left profile card */
@@ -239,7 +271,7 @@
     }
     html.kriman-xmas #user-profile-frame .profile-readme > .Box-body,
     html.kriman-xmas #user-profile-frame .Box:has(article.markdown-body) > .Box-body {
-      padding: 14px 16px !important;
+      padding: 16px 20px !important;
     }
     html.kriman-xmas .page-profile :is(.Box, .profile-readme, .border):has(article.markdown-body) > .Box-body > .d-flex:first-child,
     html.kriman-xmas .page-profile :is(.Box, .profile-readme, .border):has(article.markdown-body) > .d-flex:first-child {
@@ -286,10 +318,14 @@
     html.kriman-xmas #user-starred-repos .col-12.width-full.border-bottom {
       margin-bottom: 12px !important;
     }
+    html.kriman-xmas:not(.kriman-3d) .pinned-item-list-item:hover,
+    html.kriman-xmas:not(.kriman-3d) #user-repositories-list li:hover,
+    html.kriman-xmas:not(.kriman-3d) #user-starred-repos .col-12.width-full.border-bottom:hover {
+      transform: translateY(-2px);
+    }
     html.kriman-xmas .pinned-item-list-item:hover,
     html.kriman-xmas #user-repositories-list li:hover,
     html.kriman-xmas #user-starred-repos .col-12.width-full.border-bottom:hover {
-      transform: translateY(-2px);
       border-color: rgba(230, 184, 77, 0.52) !important;
       border-top-color: rgba(255, 255, 255, 0.38) !important;
     }
@@ -465,27 +501,55 @@
     "html.kriman-local body .markdown-body img",
   ].join(",");
 
+  const CARD_3D_SELECTOR = [
+    ".page-profile .UnderlineNav:not(.user-profile-nav)",
+    ".page-profile .h-card",
+    ".profile-readme",
+    ".page-profile .Box:has(article.markdown-body)",
+    ".page-profile .border:has(article.markdown-body):not(:has(.Box))",
+    ".page-profile .markdown-body > p",
+    "html.kriman-local body .markdown-body > p",
+    ".pinned-item-list-item",
+    "#user-repositories-list li",
+    "#user-starred-repos .col-12.width-full.border-bottom",
+    ".js-yearly-contributions .border",
+    ".BorderGrid-cell",
+    "#repo-content-pjax-container .Box:has(article.markdown-body)",
+    "#repo-content-pjax-container div:has(> table[aria-labelledby='folders-and-files'])",
+    "html.kriman-local body .markdown-body",
+  ].join(",");
+
   const BIN = 5;
   const MAX_PILE = 10.5;
   const pointer = { x: -999, y: -999, vx: 0, vy: 0, active: false };
   const pileMap = new WeakMap();
+  const cardStates = new WeakMap();
+  const cam = { x: 0, y: 0, rx: 0, ry: 0, scrollVel: 0, lastScrollY: window.scrollY };
 
   let W = 0;
   let H = 0;
   let shelves = [];
+  let cards3D = [];
   const clumps = [];
   let rafId = 0;
   let scanQueued = false;
 
-  const flakes = Array.from({ length: 280 }, (_, i) => ({
-    x: Math.random() * (window.innerWidth || 1280),
-    y: Math.random() * (window.innerHeight || 800),
-    vx: 0,
-    vy: 0.58 + (i % 3) * 0.36 + Math.random() * 0.35,
-    r: 1.5 + (i % 3) * 0.9,
-    phase: Math.random() * Math.PI * 2,
-    op: 0.44 + (i % 3) * 0.22,
-  }));
+  const flakes = Array.from({ length: 280 }, (_, i) => {
+    const z = i < 84 ? 0.2 + Math.random() * 0.22 : i < 224 ? 0.44 + Math.random() * 0.36 : 0.82 + Math.random() * 0.18;
+    return {
+      z,
+      x: Math.random() * (window.innerWidth || 1280),
+      y: Math.random() * (window.innerHeight || 800),
+      vx: 0,
+      vy: 0.42 + z * 0.98 + Math.random() * 0.28,
+      r: 0.8 + z * 2.55,
+      phase: Math.random() * Math.PI * 2,
+      op: 0.22 + z * 0.56,
+    };
+  });
+
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -513,6 +577,112 @@
       next.push({ el, inset, left: r.left + inset, right: r.right - inset, top: r.top, state });
     }
     shelves = next;
+    cards3D = Array.from(document.querySelectorAll(CARD_3D_SELECTOR));
+  }
+
+  function resetCards3D() {
+    bg.style.transform = "";
+    pblurDeep.style.transform = "";
+    for (const el of cards3D) {
+      el.style.removeProperty("--k-y");
+      el.style.removeProperty("--k-z");
+      el.style.removeProperty("--k-rx");
+      el.style.removeProperty("--k-ry");
+      el.style.removeProperty("--k-s");
+      el.style.removeProperty("--k-gx");
+      el.style.removeProperty("--k-gy");
+    }
+    const avatar = document.querySelector(".page-profile .h-card .clearfix:has(.vcard-names) .avatar-user");
+    if (avatar) {
+      avatar.style.removeProperty("--k-ax");
+      avatar.style.removeProperty("--k-ay");
+    }
+  }
+
+  function step3D(scrollDy) {
+    if (!prefs.threeD) return;
+    cam.scrollVel = lerp(cam.scrollVel, clamp(scrollDy, -75, 75), 0.2);
+    if (Math.abs(cam.scrollVel) < 0.02) cam.scrollVel = 0;
+
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - H);
+    const scrollRatio = clamp(window.scrollY / maxScroll, 0, 1);
+    const px = pointer.active ? clamp(pointer.x / Math.max(1, W) - 0.5, -0.5, 0.5) : 0;
+    const py = pointer.active ? clamp(pointer.y / Math.max(1, H) - 0.5, -0.5, 0.5) : 0;
+
+    cam.x = lerp(cam.x, -px * 74, 0.08);
+    cam.y = lerp(cam.y, -py * 42 + (0.5 - scrollRatio) * 114 - clamp(cam.scrollVel * 0.45, -24, 24), 0.08);
+    cam.rx = lerp(cam.rx, py * 5.6, 0.08);
+    cam.ry = lerp(cam.ry, -px * 6.8, 0.08);
+
+    const bgScale = (1.28 + scrollRatio * 0.04).toFixed(4);
+    bg.style.transform = `perspective(900px) translate3d(${cam.x.toFixed(1)}px, ${cam.y.toFixed(1)}px, 0) rotateX(${cam.rx.toFixed(2)}deg) rotateY(${cam.ry.toFixed(2)}deg) scale(${bgScale})`;
+    pblurDeep.style.transform = `translate3d(${(px * 36).toFixed(1)}px, ${(py * 24).toFixed(1)}px, 0)`;
+
+    const avatar = document.querySelector(".page-profile .h-card .clearfix:has(.vcard-names) .avatar-user");
+    if (avatar) {
+      avatar.style.setProperty("--k-ax", `${(px * 15).toFixed(1)}px`);
+      avatar.style.setProperty("--k-ay", `${(py * 15 - clamp(cam.scrollVel * 0.2, -8, 8)).toFixed(1)}px`);
+    }
+
+    cards3D = cards3D.filter((el) => el.isConnected);
+    for (const el of cards3D) {
+      let st = cardStates.get(el);
+      if (!st) {
+        st = { rx: 0, ry: 0, s: 1, y: 0, z: 0, gx: 50, gy: 12 };
+        cardStates.set(el, st);
+      }
+      const r = el.getBoundingClientRect();
+      if (r.width < 40 || r.height < 20 || r.bottom < -180 || r.top > H + 180) continue;
+
+      const isPlate = el.matches("p");
+      const isLeftRail = el.matches(".h-card");
+      const isBigBox = !isPlate && r.height > 540;
+
+      const restCenter = (r.top - st.y) + r.height * 0.5;
+      const distNorm = clamp((restCenter - H * 0.5) / (H * 0.58), -1.4, 1.4);
+      const hScale = isBigBox ? 0.28 : clamp(380 / Math.max(160, r.height), 0.45, 1.0);
+      const wScale = clamp(340 / Math.max(200, r.width), 0.38, 1.0);
+
+      const drumRx = isLeftRail ? 0 : -distNorm * (isPlate ? 14.5 : 13.0) * hScale;
+      const velRx = clamp(cam.scrollVel * (isLeftRail ? -0.22 : 0.42), -12, 12) * hScale;
+
+      const isOver = pointer.active && pointer.x >= r.left && pointer.x <= r.right && pointer.y >= r.top && pointer.y <= r.bottom;
+      let tRx = drumRx + velRx + -py * 4.5 * hScale;
+      let tRy = px * (isLeftRail ? 6.5 : 4.8) * wScale;
+      let tZ = isLeftRail ? 10 : isBigBox ? 0 : clamp(18 - Math.abs(distNorm) * 86, -78, 18) * hScale;
+      let tS = isBigBox ? 1 : 1 - Math.abs(distNorm) * 0.025 * hScale;
+      let tY = isLeftRail ? clamp(cam.scrollVel * 0.45, -18, 18) : clamp(-cam.scrollVel * 0.34 * hScale, -18, 18);
+      let tGx = 50 - cam.ry * 4.5;
+      let tGy = 14 + cam.rx * 4.5;
+
+      if (isOver) {
+        const nx = clamp((pointer.x - (r.left + r.width * 0.5)) / (r.width * 0.5), -1, 1);
+        const ny = clamp((pointer.y - (r.top + r.height * 0.5)) / (r.height * 0.5), -1, 1);
+        tRx = drumRx * 0.3 + velRx * 0.35 + -ny * (isPlate ? 8.5 : 9.5) * hScale;
+        tRy = nx * (isLeftRail ? 9.5 : 7.5) * wScale;
+        tZ = isBigBox ? 0 : (isPlate ? 18 : 26) * hScale;
+        tS = isBigBox ? 1 : isPlate ? 1.005 : 1 + 0.014 * hScale;
+        tY = isBigBox ? tY : -3 * hScale;
+        tGx = nx * 50 + 50;
+        tGy = ny * 50 + 50;
+      }
+
+      st.rx = lerp(st.rx, tRx, 0.14);
+      st.ry = lerp(st.ry, tRy, 0.14);
+      st.z = lerp(st.z, tZ, 0.14);
+      st.s = lerp(st.s, tS, 0.14);
+      st.y = lerp(st.y, tY, 0.14);
+      st.gx = lerp(st.gx, tGx, 0.16);
+      st.gy = lerp(st.gy, tGy, 0.16);
+
+      el.style.setProperty("--k-rx", `${st.rx.toFixed(2)}deg`);
+      el.style.setProperty("--k-ry", `${st.ry.toFixed(2)}deg`);
+      el.style.setProperty("--k-z", `${st.z.toFixed(1)}px`);
+      el.style.setProperty("--k-s", st.s.toFixed(4));
+      el.style.setProperty("--k-y", `${st.y.toFixed(2)}px`);
+      el.style.setProperty("--k-gx", `${st.gx.toFixed(1)}%`);
+      el.style.setProperty("--k-gy", `${st.gy.toFixed(1)}%`);
+    }
   }
 
   function queueScan() {
@@ -674,41 +844,57 @@
     ctx.clearRect(0, 0, W, H);
     shelves = shelves.filter((sh) => sh.el.isConnected);
 
+    const scrollDy = window.scrollY - cam.lastScrollY;
+    cam.lastScrollY = window.scrollY;
+    step3D(scrollDy);
+
     const wind = prefs.physics ? Math.sin(now * 0.0005) * 0.32 : 0.05;
     for (const sh of shelves) stepShelfPhysics(sh, wind);
 
     const activeCount = Math.min(flakes.length, prefs.density);
     for (let i = 0; i < activeCount; i++) {
       const f = flakes[i];
-      f.phase += 0.02;
+      f.phase += 0.02 + f.z * 0.01;
       if (prefs.physics && pointer.active) {
         const dx = f.x - pointer.x;
         const dy = f.y - pointer.y;
         const d2 = dx * dx + dy * dy;
-        if (d2 > 1 && d2 < 4900) {
+        const hitR = 4200 + f.z * 2800;
+        if (d2 > 1 && d2 < hitR) {
           const dist = Math.sqrt(d2);
-          f.vx += (dx / dist) * (1 - dist / 70) * 0.62;
+          f.vx += (dx / dist) * (1 - dist / Math.sqrt(hitR)) * (0.42 + f.z * 0.45);
         }
       }
       f.vx *= 0.94;
       const prevY = f.y;
-      f.x += wind + Math.sin(f.phase) * 0.42 + f.vx;
-      f.y += f.vy;
+      const scrollParallax = prefs.threeD ? scrollDy * f.z * 1.45 : 0;
+      f.x += (wind * (0.4 + f.z * 1.1)) + Math.sin(f.phase) * (0.25 + f.z * 0.4) + f.vx;
+      f.y += f.vy - scrollParallax;
       if (f.x < 0) f.x += W;
       if (f.x >= W) f.x -= W;
+      if (scrollParallax > 0 && f.y < -14) f.y += H + 24;
+      if (scrollParallax < 0 && f.y > H + 14) f.y -= H + 24;
 
-      const hit = landOnShelf(f.x, f.y, prevY, 1.35);
+      const canLand = !prefs.threeD || f.z >= 0.44;
+      const hit = canLand ? landOnShelf(f.x, f.y, prevY, 1.0 + f.z * 0.55) : null;
       if (hit) {
-        if (f.r > 2.4) {
+        if (f.z > 0.72) {
           spawnClump(f.x, hit.sh.top - hit.crest - 1, (Math.random() - 0.5) * 0.9, -0.6, 1.1);
         }
         resetFlake(f);
-      } else if (f.y > H + 8) {
+      } else if (f.y > H + 14) {
         resetFlake(f);
       }
 
+      if (f.z > 0.82 && prefs.threeD) {
+        ctx.globalAlpha = f.op * 0.24;
+        ctx.fillStyle = "#b9dcff";
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r * 1.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.globalAlpha = f.op;
-      ctx.fillStyle = f.r > 2.4 ? "#ffffff" : "#dbe9fa";
+      ctx.fillStyle = f.z > 0.7 ? "#ffffff" : f.z > 0.42 ? "#dbe9fa" : "#9dc2e6";
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r * 0.55, 0, Math.PI * 2);
       ctx.fill();
@@ -759,14 +945,18 @@
 
   function syncState() {
     const on = isTargetPage() && prefs.enabled;
+    const is3D = on && prefs.threeD;
     document.documentElement.classList.toggle("kriman-local", isLocal());
     document.documentElement.classList.toggle("kriman-xmas", on);
+    document.documentElement.classList.toggle("kriman-3d", is3D);
     bg.style.display = on ? "block" : "none";
     applyBlur(on);
     canvas.style.display = on ? "block" : "none";
+    if (!is3D) resetCards3D();
 
     cancelAnimationFrame(rafId);
     if (on) {
+      cam.lastScrollY = window.scrollY;
       resize();
       rafId = requestAnimationFrame(tick);
     }
@@ -792,8 +982,9 @@
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== "local" || !changes.prefs?.newValue) return;
       const wasEnabled = prefs.enabled;
+      const was3D = prefs.threeD;
       prefs = { ...DEFAULT_PREFS, ...changes.prefs.newValue };
-      if (prefs.enabled !== wasEnabled) syncState();
+      if (prefs.enabled !== wasEnabled || prefs.threeD !== was3D) syncState();
       else applyBlur(isTargetPage() && prefs.enabled);
     });
     chrome.runtime?.onMessage?.addListener((msg) => {

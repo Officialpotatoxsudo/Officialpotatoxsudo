@@ -1,10 +1,11 @@
 (() => {
-  const DEFAULTS = { enabled: true, density: 190, blur: 20, physics: true };
+  const DEFAULTS = { enabled: true, density: 190, blur: 20, physics: true, threeD: true };
   let prefs = { ...DEFAULTS };
 
   const powerBtn = document.getElementById("power");
   const powerLabel = document.getElementById("power-label");
   const physicsBtn = document.getElementById("physics");
+  const threeDBtn = document.getElementById("three-d");
   const clearBtn = document.getElementById("clear");
   const densityIn = document.getElementById("density");
   const blurIn = document.getElementById("blur");
@@ -16,6 +17,8 @@
     powerLabel.textContent = prefs.enabled ? "Winter" : "Off";
     physicsBtn.textContent = `Physics: ${prefs.physics ? "On" : "Off"}`;
     physicsBtn.classList.toggle("is-on", prefs.physics);
+    threeDBtn.textContent = `3D: ${prefs.threeD ? "On" : "Off"}`;
+    threeDBtn.classList.toggle("is-on", prefs.threeD);
     densityIn.value = String(prefs.density);
     densityVal.textContent = String(prefs.density);
     blurIn.value = String(prefs.blur);
@@ -38,6 +41,11 @@
   });
   physicsBtn.addEventListener("click", () => {
     prefs.physics = !prefs.physics;
+    render();
+    save();
+  });
+  threeDBtn.addEventListener("click", () => {
+    prefs.threeD = !prefs.threeD;
     render();
     save();
   });

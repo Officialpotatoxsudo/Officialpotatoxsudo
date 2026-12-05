@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Kriman Alpine Winter",
-  "version": "1.7.0",
-  "description": "Alpine aurora Liquid Glass UI, glacier calendar accents, profile tabs & repo coverage, progressive blur, and snow physics toolbar popup.",
+  "version": "1.9.0",
+  "description": "3D spatial scroll depth, alpine aurora Liquid Glass UI, glacier calendar accents, progressive blur, and interactive snow physics.",
   "permissions": ["storage"],
   "action": {
     "default_icon": "assets/crest.png",
