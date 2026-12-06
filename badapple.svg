@@ -22,6 +22,7 @@
 text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;font-size:12px;fill:url(#xmas-ascii)}
 .still{display:none}
 @media (prefers-reduced-motion:reduce){.film{display:none}.still{display:block}}
+}
 @media (prefers-reduced-motion:reduce){.snow,.snow-settle{display:none}}
 </style>
 <g class="film" transform="translate(16,20)">
