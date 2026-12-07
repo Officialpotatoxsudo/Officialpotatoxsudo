@@ -1981,6 +1981,11 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 <animateTransform attributeName="transform" type="scale" values="1;1.12;1" keyTimes="0;.5;1" dur="9.000s" begin="-6.760s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 <animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-6.760s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 </rect></g>
+<g transform="translate(754.5 71.5)">
+<rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#0A100D" opacity="1">
+<animateTransform attributeName="transform" type="scale" values="1;1.12;1" keyTimes="0;.5;1" dur="9.000s" begin="-6.950s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+<animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-6.950s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+</rect></g>
 </g>
 </g>
 <mask id="cells" maskUnits="userSpaceOnUse" x="0" y="0" width="781" height="164">
@@ -2349,6 +2354,7 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 <rect x="735.0" y="122.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 <rect x="735.0" y="136.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 <rect x="749.0" y="52.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
+<rect x="749.0" y="66.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 </mask>
 <rect x="21.0" y="52.0" width="739.0" height="95.0" fill="url(#glint)" mask="url(#cells)"/>
 <!-- xmas -->
