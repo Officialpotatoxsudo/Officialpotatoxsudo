@@ -25,6 +25,7 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 }
 }
 }
+}
 @media (prefers-reduced-motion:reduce){.snow,.snow-settle{display:none}}
 </style>
 <g class="film" transform="translate(16,20)">

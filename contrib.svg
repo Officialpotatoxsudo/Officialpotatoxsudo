@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="781" height="164" viewBox="0 0 781 164" role="img" aria-label="Contributions: 3,101 in the last year, 213 active days">
+<svg xmlns="http://www.w3.org/2000/svg" width="781" height="164" viewBox="0 0 781 164" role="img" aria-label="Contributions: 3,103 in the last year, 214 active days">
 <title>Contributions</title>
 <defs>
 <linearGradient id="glint" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="140" spreadMethod="repeat">
@@ -39,7 +39,7 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 @media (prefers-reduced-motion:reduce){.snow,.snow-settle{display:none}}
 </style>
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur=".9s" begin=".15s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1"/><text class="lbl" x="21.0" y="33">CONTRIBUTIONS · LAST 12 MONTHS</text></g>
-<g filter="url(#numblur)" opacity="0"><animate attributeName="opacity" values="0;1" dur="1.2s" begin=".6s" fill="freeze"/><text class="tot" x="760.0" y="38">3,101</text></g>
+<g filter="url(#numblur)" opacity="0"><animate attributeName="opacity" values="0;1" dur="1.2s" begin=".6s" fill="freeze"/><text class="tot" x="760.0" y="38">3,103</text></g>
 <g filter="url(#bloom)" opacity=".42">
 <rect x="119.0" y="80.0" width="11" height="11" rx="3" fill="#00E65B"/>
 <rect x="231.0" y="108.0" width="11" height="11" rx="3" fill="#FFD000"/>
@@ -1987,9 +1987,14 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 <animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-6.950s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 </rect></g>
 <g transform="translate(754.5 85.5)">
-<rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#0A100D" opacity="1">
+<rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#0B6E31" opacity="1">
 <animateTransform attributeName="transform" type="scale" values="1;1.12;1" keyTimes="0;.5;1" dur="9.000s" begin="-7.140s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 <animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-7.140s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+</rect></g>
+<g transform="translate(754.5 99.5)">
+<rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#0A100D" opacity="1">
+<animateTransform attributeName="transform" type="scale" values="1;1.12;1" keyTimes="0;.5;1" dur="9.000s" begin="-7.330s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+<animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-7.330s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
 </rect></g>
 </g>
 </g>
@@ -2361,6 +2366,7 @@ text{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberatio
 <rect x="749.0" y="52.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 <rect x="749.0" y="66.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 <rect x="749.0" y="80.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
+<rect x="749.0" y="94.0" width="11" height="11" rx="3" fill="#FFFFFF"/>
 </mask>
 <rect x="21.0" y="52.0" width="739.0" height="95.0" fill="url(#glint)" mask="url(#cells)"/>
 <!-- xmas -->
