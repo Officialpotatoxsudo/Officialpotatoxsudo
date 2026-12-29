@@ -5,101 +5,151 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   body {
-    width: 274px;
-    padding: 14px;
-    background: radial-gradient(circle at 18% 0%, #102138 0%, #060a12 68%, #030509 100%);
-    color: #e9eef5;
-    font: 500 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    width: 286px;
+    padding: 16px;
+    background: radial-gradient(circle at 18% 0%, #161616 0%, #050505 62%, #000000 100%);
+    color: #f0f0f0;
+    font: 400 11px/1.35 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
   .brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
-  .brand img {
+  .bh-mark {
     width: 24px;
     height: 24px;
     border-radius: 999px;
-    display: block;
+    background: #000000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.25);
+    position: relative;
+  }
+  .bh-mark::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    right: -7px;
+    top: 50%;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.96), transparent);
+    transform: translateY(-50%) rotate(-10deg);
   }
   .title {
-    font: 600 12.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    color: #f4f7fb;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: #ffffff;
+    text-transform: uppercase;
+  }
+  .sub {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: #6c6c6c;
+    margin-top: 1px;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
   }
   label {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    color: #9eb0c7;
-    font-size: 11px;
+    color: #888888;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
   input[type="range"] {
     width: 100%;
-    accent-color: #e6b84d;
-    height: 4px;
+    accent-color: #ffffff;
+    height: 2px;
     cursor: pointer;
   }
   .pill {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-top-color: rgba(255, 255, 255, 0.28);
-    background: rgba(255, 255, 255, 0.06);
-    color: #e9eef5;
-    font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    padding: 7px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+    color: #9e9e9e;
+    font: 500 9.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
   }
-  .pill:hover { border-color: rgba(230, 184, 77, 0.52); }
+  .pill:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    color: #ffffff;
+  }
   .pill.is-on {
-    border-color: rgba(230, 184, 77, 0.58);
-    background: rgba(230, 184, 77, 0.18);
-    color: #f6d57a;
+    border-color: rgba(255, 255, 255, 0.58);
+    background: rgba(255, 255, 255, 0.11);
+    color: #ffffff;
   }
   .dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 999px;
-    background: #526277;
+    background: #3d3d3d;
   }
   .pill.is-on .dot {
-    background: #e6b84d;
-    box-shadow: 0 0 8px rgba(230, 184, 77, 0.85);
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.95);
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
 </style>
 </head>
 <body>
   <div class="row">
     <div class="brand">
-      <img src="assets/crest.png" alt="">
-      <span class="title">Alpine Glass</span>
+      <div class="bh-mark"></div>
+      <div>
+        <div class="title">Deep Space</div>
+        <div class="sub">Kriman</div>
+      </div>
     </div>
-    <button type="button" class="pill" id="power"><span class="dot"></span><span id="power-label">Winter</span></button>
+    <button type="button" class="pill" id="power"><span class="dot"></span><span id="power-label">On</span></button>
   </div>
+
+  <div class="divider"></div>
+
   <label>
-    <div class="row"><span>Snowfall</span><span id="density-val">190</span></div>
+    <div class="row"><span>Star Dust</span><span id="density-val">170</span></div>
     <input type="range" min="0" max="280" step="10" id="density">
   </label>
   <label>
-    <div class="row"><span>Depth Blur</span><span id="blur-val">20px</span></div>
+    <div class="row"><span>Glass Blur</span><span id="blur-val">18px</span></div>
     <input type="range" min="0" max="28" step="2" id="blur">
   </label>
-  <div class="row">
-    <button type="button" class="pill" id="physics">Physics: On</button>
-    <button type="button" class="pill" id="three-d">3D: On</button>
-    <button type="button" class="pill" id="clear">Clear</button>
+  <label>
+    <div class="row"><span>Shader Scale</span><span id="scale-val">0.70×</span></div>
+    <input type="range" min="0.45" max="1" step="0.05" id="scale">
+  </label>
+
+  <div class="grid2">
+    <button type="button" class="pill" id="float">Zero-G Drift</button>
+    <button type="button" class="pill" id="gravity">Gravity</button>
+    <button type="button" class="pill" id="void">Void Blend</button>
+    <button type="button" class="pill" id="replay">Replay Intro</button>
   </div>
   <script src="popup.js"></script>
 </body>

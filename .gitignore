@@ -2,3 +2,5 @@ badapple.mp4
 __pycache__/
 *.pyc
 .DS_Store
+_preview.html
+_preview-shader.html

@@ -1,13 +1,9 @@
-<img src="name.svg" width="100%" alt="Kriman">
+<p align="center">
+  <img src="space.svg" width="100%" alt="Kriman — mobile, backend, systems — under a rotating monochrome gravitationally lensed black hole with stars, galaxies, and nebulas"><br>
+  <img src="badapple.svg" width="100%" alt="Bad Apple!! — 30 seconds rendered with edge-aware monochrome ASCII shader"><br>
+  <img src="contrib.svg" width="100%" alt="Contributions — past year"><br>
+  <img src="stack.svg" width="100%" alt="Stack — clients: Flutter, Kotlin, Compose, React, Next, Expo · services: TypeScript, Python, FastAPI, Fastify, Node, Go · data: Postgres, Supabase, Redis, MinIO, Prisma, Room · ops: Docker, Actions, Linux, Cloudflare, Gradle, Git"><br>
+  <img src="quote.svg" width="100%" alt="Quote — simplicity is prerequisite for reliability, by Edsger W. Dijkstra">
+</p>
 
-<img src="xmas.svg" width="100%" alt="Winter diorama with Christmas tree, cabin, bonfire, and snow">
-
-<img src="badapple.svg" width="100%" alt="Bad Apple!! — 30 seconds of the film rendered as an ASCII filmstrip, looping">
-
-<img src="contrib.svg" width="100%" alt="Contributions — last 12 months">
-
-<img src="stack.svg" width="100%" alt="Stack — clients: Flutter, Kotlin, Compose, React, Next, Expo · services: TypeScript, Python, FastAPI, Fastify, Node, Go · data: Postgres, Supabase, Redis, MinIO, Prisma, Room · ops: Docker, Actions, Linux, Cloudflare, Gradle, Git">
-
-<img src="quote.svg" width="100%" alt="Quote — simplicity is prerequisite for reliability, by Edsger W. Dijkstra">
-
-[mail](mailto:officialpotato567@gmail.com) · [github](https://github.com/Officialpotatoxsudo)
+<p align="center"><a href="mailto:officialpotato567@gmail.com">mail</a> · <a href="https://github.com/Officialpotatoxsudo">github</a></p>

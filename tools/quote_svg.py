@@ -47,8 +47,9 @@ def keytimes() -> str:
 XMAS_WORDS = ("#FFD24D", "#F5F9FF", "#F5F9FF", "#F5F9FF", "#FF4757")
 
 
-def glyphs(halo: bool, xmas: bool = False) -> str:
-    x0 = (W - len(QUOTE) * ADV) / 2
+def glyphs(halo: bool, xmas: bool = False, x0: float | None = None, y_q: float = Y_Q) -> str:
+    if x0 is None:
+        x0 = (W - len(QUOTE) * ADV) / 2
     times = keytimes()
     out = []
     word_idx = 0
@@ -77,12 +78,68 @@ def glyphs(halo: bool, xmas: bool = False) -> str:
                     f'dur="{PERIOD:.3f}s" repeatCount="indefinite"/>')
             op = "1"
         col_attr = f' style="fill:{XMAS_WORDS[word_idx % len(XMAS_WORDS)]}"' if xmas else ""
-        out.append(f'    <text class="q" x="{x0 + j * ADV:.1f}" y="{Y_Q:.0f}" '
+        out.append(f'    <text class="q" x="{x0 + j * ADV:.1f}" y="{y_q:.0f}" '
                    f'opacity="{op}"{col_attr}>{esc(ch)}{anim}</text>')
     return "\n".join(out)
 
 
-def build(out_path: str, snow: bool = False, xmas: bool = False) -> tuple[int, int]:
+def build_space(out_path: str) -> tuple[int, int]:
+    """Quiet monumental centered typography over breathing eclipse glow — zero clutter."""
+    import plate
+    h = 140
+    cx = W / 2.0
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="Quote: simplicity is prerequisite for reliability — Edsger W. Dijkstra">
+<title>{esc(QUOTE)}</title>
+<defs>
+<radialGradient id="qt-glow" cx="50%" cy="48%" r="42%">
+  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.11"/>
+  <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.025"/>
+  <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="qt-sheen" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="260" y2="0">
+  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+  <animateTransform attributeName="gradientTransform" type="translate" values="-220 0;{W} 0;-220 0" keyTimes="0;0.58;1" dur="10.5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+</linearGradient>
+<filter id="qt-reveal" x="-8%" y="-80%" width="116%" height="260%">
+  <feGaussianBlur stdDeviation="0">
+    <animate attributeName="stdDeviation" values="10;0" dur="1.35s" begin="0.95s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>
+  </feGaussianBlur>
+</filter>
+</defs>
+<rect width="{W}" height="{h}" fill="{BG}"/>
+<style>
+.qs{{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Inter,sans-serif;font-size:21px;font-weight:300;letter-spacing:0.04em;text-anchor:middle}}
+.qa{{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,sans-serif;font-size:10.5px;font-weight:400;fill:#666666;letter-spacing:0.16em;text-anchor:middle}}
+@media (prefers-reduced-motion:reduce){{.space-anim animate,.space-anim animateTransform{{display:none}}}}
+</style>
+<g class="space-anim">
+  <line x1="{cx:.1f}" y1="8" x2="{cx:.1f}" y2="8" stroke="#181818" stroke-width="0.75">
+    <animate attributeName="x1" values="{cx:.1f};34" dur="0.85s" begin="0.85s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>
+    <animate attributeName="x2" values="{cx:.1f};{W - 34}" dur="0.85s" begin="0.85s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>
+  </line>
+  <ellipse cx="{cx:.1f}" cy="{h * 0.50:.1f}" rx="290" ry="50" fill="url(#qt-glow)" opacity="0">
+    <animate attributeName="opacity" values="0;0.9;0.5;1;0.5" keyTimes="0;0.2;0.45;0.75;1" dur="9s" begin="0.9s" repeatCount="indefinite"/>
+  </ellipse>
+  <g filter="url(#qt-reveal)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="1.2s" begin="0.95s" fill="freeze"/>
+    <text class="qs" x="{cx:.1f}" y="68" fill="#B8B8B8">{esc(QUOTE)}</text>
+    <text class="qs" x="{cx:.1f}" y="68" fill="url(#qt-sheen)">{esc(QUOTE)}</text>
+    <text class="qa" x="{cx:.1f}" y="96">Edsger W. Dijkstra</text>
+  </g>
+</g>
+</svg>
+"""
+    svg = plate.with_space(svg, W, h, seed=37, star_count=12, grain_opacity=0.032)
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(svg)
+    return W, h
+
+
+def build(out_path: str, snow: bool = False, xmas: bool = False, space: bool = False) -> tuple[int, int]:
+    if space:
+        return build_space(out_path)
     x0 = (W - len(QUOTE) * ADV) / 2
     attr_col = "#FFD24D" if xmas else ATTR
     bold = ";font-weight:700" if xmas else ""
@@ -125,8 +182,9 @@ def main(argv):
     p.add_argument("--out", default="quote.svg")
     p.add_argument("--snow", action="store_true")
     p.add_argument("--xmas", action="store_true")
+    p.add_argument("--space", action="store_true")
     a = p.parse_args(argv)
-    w, h = build(a.out, snow=a.snow, xmas=a.xmas)
+    w, h = build(a.out, snow=a.snow, xmas=a.xmas, space=a.space)
     print(f"{a.out}: {len(QUOTE)} glyphs · {w}x{h}px · "
           f"{os.path.getsize(a.out) / 1024:.0f} KB")
     return 0

@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Kriman Alpine Winter",
-  "version": "1.9.0",
-  "description": "3D spatial scroll depth, alpine aurora Liquid Glass UI, glacier calendar accents, progressive blur, and interactive snow physics.",
+  "name": "Kriman — Deep Space",
+  "version": "3.0.0",
+  "description": "Full-viewport WebGL Schwarzschild black hole with gravitationally lensed stars, galaxies, and nebulas — transforming GitHub into a weightless zero-gravity monochrome cosmos.",
   "permissions": ["storage"],
   "action": {
     "default_icon": "assets/crest.png",
-    "default_title": "Kriman Alpine Winter",
+    "default_title": "Kriman — Deep Space",
     "default_popup": "popup.html"
   },
   "icons": {
@@ -14,17 +14,18 @@
   },
   "web_accessible_resources": [
     {
-      "resources": ["assets/crest.png", "assets/winter-bg.jpg"],
-      "matches": ["https://github.com/*", "http://127.0.0.1:8765/*"]
+      "resources": ["assets/crest.png"],
+      "matches": ["https://github.com/*", "http://127.0.0.1:8765/*", "http://localhost:8765/*"]
     }
   ],
   "content_scripts": [
     {
       "matches": [
         "https://github.com/*",
-        "http://127.0.0.1:8765/*"
+        "http://127.0.0.1:8765/*",
+        "http://localhost:8765/*"
       ],
-      "js": ["content.js"],
+      "js": ["blackhole-gl.js", "content.js"],
       "run_at": "document_idle"
     }
   ]

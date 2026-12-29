@@ -1,54 +1,47 @@
 (() => {
-  const DEFAULTS = { enabled: true, density: 190, blur: 20, physics: true, threeD: true };
+  const DEFAULTS = { enabled: true, density: 170, blur: 18, scale: 0.7, zeroG: true, gravity: true, voidBlend: true };
   let prefs = { ...DEFAULTS };
 
   const powerBtn = document.getElementById("power");
   const powerLabel = document.getElementById("power-label");
-  const physicsBtn = document.getElementById("physics");
-  const threeDBtn = document.getElementById("three-d");
-  const clearBtn = document.getElementById("clear");
+  const floatBtn = document.getElementById("float");
+  const gravityBtn = document.getElementById("gravity");
+  const voidBtn = document.getElementById("void");
+  const replayBtn = document.getElementById("replay");
   const densityIn = document.getElementById("density");
   const blurIn = document.getElementById("blur");
+  const scaleIn = document.getElementById("scale");
   const densityVal = document.getElementById("density-val");
   const blurVal = document.getElementById("blur-val");
+  const scaleVal = document.getElementById("scale-val");
 
   function render() {
     powerBtn.classList.toggle("is-on", prefs.enabled);
-    powerLabel.textContent = prefs.enabled ? "Winter" : "Off";
-    physicsBtn.textContent = `Physics: ${prefs.physics ? "On" : "Off"}`;
-    physicsBtn.classList.toggle("is-on", prefs.physics);
-    threeDBtn.textContent = `3D: ${prefs.threeD ? "On" : "Off"}`;
-    threeDBtn.classList.toggle("is-on", prefs.threeD);
+    powerLabel.textContent = prefs.enabled ? "On" : "Off";
+    floatBtn.classList.toggle("is-on", prefs.zeroG);
+    gravityBtn.classList.toggle("is-on", prefs.gravity);
+    voidBtn.classList.toggle("is-on", prefs.voidBlend);
     densityIn.value = String(prefs.density);
     densityVal.textContent = String(prefs.density);
     blurIn.value = String(prefs.blur);
     blurVal.textContent = `${prefs.blur}px`;
+    scaleIn.value = String(prefs.scale);
+    scaleVal.textContent = `${Number(prefs.scale).toFixed(2)}×`;
   }
 
   function save() {
-    chrome.storage.local.set({ prefs });
+    chrome.storage.local.set({ spacePrefs: prefs });
   }
 
-  chrome.storage.local.get("prefs", ({ prefs: stored }) => {
+  chrome.storage.local.get("spacePrefs", ({ spacePrefs: stored }) => {
     prefs = { ...DEFAULTS, ...(stored || {}) };
     render();
   });
 
-  powerBtn.addEventListener("click", () => {
-    prefs.enabled = !prefs.enabled;
-    render();
-    save();
-  });
-  physicsBtn.addEventListener("click", () => {
-    prefs.physics = !prefs.physics;
-    render();
-    save();
-  });
-  threeDBtn.addEventListener("click", () => {
-    prefs.threeD = !prefs.threeD;
-    render();
-    save();
-  });
+  powerBtn.addEventListener("click", () => { prefs.enabled = !prefs.enabled; render(); save(); });
+  floatBtn.addEventListener("click", () => { prefs.zeroG = !prefs.zeroG; render(); save(); });
+  gravityBtn.addEventListener("click", () => { prefs.gravity = !prefs.gravity; render(); save(); });
+  voidBtn.addEventListener("click", () => { prefs.voidBlend = !prefs.voidBlend; render(); save(); });
   densityIn.addEventListener("input", () => {
     prefs.density = Number(densityIn.value);
     densityVal.textContent = String(prefs.density);
@@ -59,9 +52,14 @@
     blurVal.textContent = `${prefs.blur}px`;
     save();
   });
-  clearBtn.addEventListener("click", () => {
+  scaleIn.addEventListener("input", () => {
+    prefs.scale = Number(scaleIn.value);
+    scaleVal.textContent = `${Number(scaleIn.value).toFixed(2)}×`;
+    save();
+  });
+  replayBtn.addEventListener("click", () => {
     chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
-      if (tab?.id) chrome.tabs.sendMessage(tab.id, { type: "kriman-clear" }).catch(() => {});
+      if (tab?.id) chrome.tabs.sendMessage(tab.id, { type: "kriman-space-replay" }).catch(() => {});
     });
   });
 })();
