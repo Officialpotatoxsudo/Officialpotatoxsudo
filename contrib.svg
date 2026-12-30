@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="781" height="200" viewBox="0 0 781 200" role="img" aria-label="Contributions: 2,871 in the last year, 203 active days">
+<svg xmlns="http://www.w3.org/2000/svg" width="781" height="200" viewBox="0 0 781 200" role="img" aria-label="Contributions: 2,872 in the last year, 204 active days">
 <title>Contributions</title>
 <defs>
 <filter id="bloom" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="4.5"/></filter>
@@ -21,8 +21,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 @media (prefers-reduced-motion:reduce){.space-anim,.space-stars animate{display:none}}
 </style>
 <line x1="390.5" y1="8" x2="390.5" y2="8" stroke="#181818" stroke-width="0.75"><animate attributeName="x1" values="390.5;34.0" dur="0.85s" begin="0.45s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/><animate attributeName="x2" values="390.5;747.0" dur="0.85s" begin="0.45s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/></line>
-<g filter="url(#numblur)" opacity="0"><animate attributeName="opacity" values="0;1" dur="1.0s" begin=".2s" fill="freeze"/><text class="c-num mono" x="34.0" y="48">2,871</text><text class="c-cap mono" x="142.0" y="44">contributions · past year</text></g>
-<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".9s" begin=".35s" fill="freeze"/><text class="c-stat mono" x="747.0" y="45" text-anchor="end">203 days active · 26d best streak · 55%</text></g>
+<g filter="url(#numblur)" opacity="0"><animate attributeName="opacity" values="0;1" dur="1.0s" begin=".2s" fill="freeze"/><text class="c-num mono" x="34.0" y="48">2,872</text><text class="c-cap mono" x="142.0" y="44">contributions · past year</text></g>
+<g opacity="0"><animate attributeName="opacity" values="0;1" dur=".9s" begin=".35s" fill="freeze"/><text class="c-stat mono" x="747.0" y="45" text-anchor="end">204 days active · 26d best streak · 55%</text></g>
 <g filter="url(#bloom)" opacity="0"><animate attributeName="opacity" values="0;0;0.48" keyTimes="0;0.42;1" dur="1.75s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;.22 1 .36 1"/>
 <circle cx="88.8" cy="102.0" r="4.95" fill="#FFFFFF"/>
 <circle cx="198.5" cy="130.0" r="5.65" fill="#FFFFFF"/>
@@ -505,7 +505,8 @@ text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 <g opacity="0"><animate attributeName="opacity" values="0;1" dur="0.5s" begin="1.31s" fill="freeze" calcMode="spline" keySplines=".22 1 .36 1"/>
 <g transform="translate(754.5 57.5)"><circle cx="-7.50" cy="16.50" r="2.35" fill="#4C4C4C" opacity="1"><animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-6.760s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g>
 <g transform="translate(754.5 71.5)"><circle cx="-7.50" cy="16.50" r="1.45" fill="#1B1B1B" opacity="1"><animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-6.950s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g>
-<g transform="translate(754.5 85.5)"><circle cx="-7.50" cy="16.50" r="1.45" fill="#1B1B1B" opacity="1"><animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-7.140s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g>
+<g transform="translate(754.5 85.5)"><circle cx="-7.50" cy="16.50" r="2.35" fill="#4C4C4C" opacity="1"><animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-7.140s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g>
+<g transform="translate(754.5 99.5)"><circle cx="-7.50" cy="16.50" r="1.45" fill="#1B1B1B" opacity="1"><animate attributeName="opacity" values="0.78;1;0.78" keyTimes="0;.5;1" dur="9.000s" begin="-7.330s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></circle></g>
 </g>
 </g>
 <text class="c-mon mono" x="34.0" y="186" text-anchor="start">jan</text>
